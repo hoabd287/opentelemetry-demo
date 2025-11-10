@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database
+  namespace: otel-demo
+  labels:
+    app: database
+    service: database-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: database
+  template:
+    metadata:
+      labels:
+        app: database
+        service: database-service
+    spec:
+      containers:
+      - name: database
+        image: database-service:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: PORT
+          value: "5000"
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://tempo.tempo.svc.cluster.local:4317"
+        - name: OTEL_SERVICE_NAME
+          value: "database-service"
+        # Database simulation environment variables
+        # Set DB_SIMULATE_SLOW_WRITE=true to simulate slow writes (for troubleshooting)
+        # Set DB_SIMULATE_WRITE_FAILURE=true to simulate write failures (for troubleshooting)
+        - name: DB_SIMULATE_SLOW_WRITE
+          value: "false"
+        - name: DB_SIMULATE_WRITE_FAILURE
+          value: "false"
+        - name: DB_SLOW_WRITE_DELAY
+          value: "3.0"
+        - name: DB_FAILURE_PROBABILITY
+          value: "0.5"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database-service
+  namespace: otel-demo
+  labels:
+    app: database
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5000
+    targetPort: 5000
+    protocol: TCP
+    name: http
+  selector:
+    app: database
+
+
