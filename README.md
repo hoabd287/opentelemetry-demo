@@ -79,12 +79,6 @@ otel/
 │   ├── frontend/          # Frontend service
 │   ├── backend/           # Backend service
 │   └── database/          # Database service
-├── docs/                  # Documentation
-│   ├── README.md
-│   ├── SETUP.md
-│   ├── IMPLEMENTATION.md
-│   ├── BEST_PRACTICES.md
-│   └── TROUBLESHOOTING.md
 ├── k8s/                   # Kubernetes manifests
 │   ├── namespace.yaml
 │   ├── frontend-deployment.yaml
@@ -237,15 +231,6 @@ This script will guide you through:
    ./scripts/generate-traffic.sh
    ```
 
-For detailed information, see [SERVICE_GRAPH.md](docs/SERVICE_GRAPH.md).
-
-## Next Steps
-
-1. Read the [SETUP.md](docs/SETUP.md) for detailed setup instructions
-2. Review [IMPLEMENTATION.md](docs/IMPLEMENTATION.md) to understand the OpenTelemetry implementation
-3. Check [BEST_PRACTICES.md](docs/BEST_PRACTICES.md) for implementation best practices
-4. Explore [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) to learn how to use traces for debugging
-5. Configure [Service Graph](docs/SERVICE_GRAPH.md) to visualize service dependencies
 
 ## License
 
